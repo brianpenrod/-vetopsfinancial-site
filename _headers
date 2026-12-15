@@ -3,3 +3,19 @@
   X-Content-Type-Options: nosniff
 /assets/after-hours/*
   X-Content-Type-Options: nosniff
+
+/studio
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'none'; form-action 'none'
+
+/studio-accessibility
+  X-Content-Type-Options: nosniff
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'none'
+
+/assets/after-hours/w19/*
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Robots-Tag: noindex, nofollow

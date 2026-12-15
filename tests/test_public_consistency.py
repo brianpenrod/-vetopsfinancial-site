@@ -148,16 +148,28 @@ class PublicConsistencyTests(unittest.TestCase):
 
     def test_studio_exposes_live_collection_tour_contact_and_retained_portfolio(self):
         parsed = parse_page(REPOSITORY_ROOT / "studio.html")
-        self.assertIn("After Hours.", parsed.visible_text)
+        self.assertIn("After Hours", parsed.visible_text)
         self.assertIn("studio@vetopsfinancial.com", parsed.visible_text)
         ids = {attrs.get("id") for _, attrs in parsed.tags}
-        self.assertTrue({"tour-panel", "project-dialog", "start-project", "simple"}.issubset(ids))
-        self.assertIn("/studio-portfolio", [href for _, href in parsed.links])
-        videos = [a for t, a in parsed.tags if t == "video"]
-        self.assertEqual(1, len(videos))
-        self.assertIn("controls", videos[0])
-        self.assertIn("playsinline", videos[0])
-        self.assertNotIn("autoplay", videos[0])
+        self.assertTrue({"sIntro", "sEnter", "sMap", "sAsk", "ask", "bHero", "vRev",
+                         "sPause", "sReview", "agree", "sendRequest", "challenge"}.issubset(ids))
+        links = [href for _, href in parsed.links]
+        self.assertIn("/studio-portfolio", links)
+        self.assertTrue(any(a.get("data-action") == "tour" for t, a in parsed.tags if t == "button"))
+        self.assertIn("/studio-accessibility", links)
+        statement = parse_page(REPOSITORY_ROOT / "studio-accessibility.html")
+        self.assertIn("WCAG 2.2", statement.visible_text)
+        self.assertIn("mailto:studio@vetopsfinancial.com", [href for _, href in statement.links])
+        metadata = {a.get("name"): a.get("content") for t, a in parsed.tags if t == "meta"}
+        self.assertEqual("direct", metadata.get("studio-delivery"))
+        self.assertEqual("index,follow", metadata.get("robots"))
+        videos = {a.get("id"): a for t, a in parsed.tags if t == "video"}
+        for name in ("film", "cFilm", "vMovie", "jMovie", "sFilm"):
+            self.assertIn("playsinline", videos[name])
+            self.assertNotIn("autoplay", videos[name])
+        for name in ("vMovie", "jMovie"):
+            self.assertIn("controls", videos[name])
+        self.assertTrue({"cPlay", "cScrub", "cAudio"}.issubset(ids))
         for name in ("watch", "ring", "plaque"):
             self.assertTrue((REPOSITORY_ROOT / f"assets/after-hours/assets/collection-3d/{name}.glb").is_file())
         portfolio = parse_page(REPOSITORY_ROOT / "studio-portfolio.html")
