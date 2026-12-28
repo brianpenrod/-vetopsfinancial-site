@@ -1,0 +1,48 @@
+/* Capabilities & Portfolio page — VetOps Financial */
+.cap-page{--cap-gold:#c9a227;--cap-gold2:#e6c65a;--cap-panel:#171b20;--cap-panel2:#1d2229;--cap-line:#2b313a;--cap-mut:#a7adb6;--cap-body:#c9ced4}
+.cap-hero{padding:54px 0 34px;border-bottom:1px solid var(--cap-line)}
+.cap-eyebrow{color:var(--cap-gold);font-weight:700;letter-spacing:2.4px;font-size:12.5px;text-transform:uppercase;margin:0 0 14px}
+.cap-hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(38px,5.4vw,58px);line-height:1.05;margin:0 0 16px}
+.cap-hero h1 em{color:var(--cap-gold2)}
+.cap-lede{color:var(--cap-body);font-size:17.5px;line-height:1.65;max-width:780px;margin:0 0 22px}
+.cap-badges{display:flex;flex-wrap:wrap;gap:9px}
+.cap-badge{border:1px solid var(--cap-gold);color:var(--cap-gold2);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;letter-spacing:.3px}
+.cap-badge.dim{border-color:var(--cap-line);color:var(--cap-mut)}
+.cap-ids{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 4px}
+.cap-id{background:var(--cap-panel);border:1px solid var(--cap-line);border-radius:12px;padding:14px 16px}
+.cap-id .k{color:var(--cap-mut);font-size:11.5px;letter-spacing:1.8px;text-transform:uppercase}
+.cap-id .v{font-size:20px;font-weight:700;margin-top:3px}
+.cap-id .n{color:var(--cap-mut);font-size:12.5px}
+.cap-section{padding:36px 0 4px}
+.cap-kicker{color:var(--cap-gold);font-size:12.5px;letter-spacing:2.6px;text-transform:uppercase;font-weight:700;margin:0 0 4px}
+.cap-h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;font-weight:600;margin:0 0 18px;line-height:1.15}
+.cap-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.cap-card{background:var(--cap-panel);border:1px solid var(--cap-line);border-radius:14px;padding:20px}
+.cap-card h3{margin:0 0 8px;font-size:17.5px}
+.cap-card p{margin:0;color:var(--cap-body);font-size:15px;line-height:1.6}
+.cap-tag{color:var(--cap-gold);font-size:11.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:6px}
+.cap-note{color:var(--cap-mut);font-size:13.5px;margin:0 0 16px}
+.cap-work{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.cap-wcard{background:var(--cap-panel);border:1px solid var(--cap-line);border-radius:14px;overflow:hidden}
+.cap-wcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.cap-wcard img.sq{aspect-ratio:1/1}
+.cap-wcard .b{padding:18px 20px 20px}
+.cap-wcard h3{margin:2px 0 7px;font-size:18px}
+.cap-wcard p{margin:0;color:var(--cap-body);font-size:15px;line-height:1.6}
+.cap-chips{display:flex;flex-wrap:wrap;gap:8px}
+.cap-chip{border:1px solid var(--cap-line);background:var(--cap-panel);border-radius:8px;padding:7px 12px;font-size:13.5px;color:#d8dbdf}
+.cap-chip b{color:var(--cap-gold2)}
+.cap-chip.primary{border-color:var(--cap-gold)}
+.cap-founder{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.cap-who{background:var(--cap-panel2);border:1px solid var(--cap-line);border-radius:14px;padding:20px}
+.cap-who .nm{font-size:19px;font-weight:700}
+.cap-who .rl{color:var(--cap-gold2);font-weight:700;font-size:14px}
+.cap-who p{color:var(--cap-mut);font-size:14.5px;margin:10px 0 0;line-height:1.6}
+.cap-founder ul{margin:0;padding-left:19px;color:var(--cap-body);line-height:1.6}
+.cap-founder li{margin:7px 0}
+@media (max-width:860px){
+  .cap-ids{grid-template-columns:1fr 1fr}
+  .cap-grid3{grid-template-columns:1fr}
+  .cap-work{grid-template-columns:1fr}
+  .cap-founder{grid-template-columns:1fr}
+}
